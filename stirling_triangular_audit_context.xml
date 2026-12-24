@@ -15,5 +15,6 @@
   </exclusions_and_invariants>
   <delta_log>
     <entry version="1.0.0" timestamp="2026-12-24T08:10:00-05:00">Initial clean-room verification harness scaffolded.</entry>
+    <entry version="1.0.1" timestamp="2026-12-24T12:01:00-05:00">Zenodo v1.0.0 DOI minted: https://doi.org/10.5281/zenodo.25608268</entry>
   </delta_log>
 </project_context_override>
