@@ -1,0 +1,6 @@
+log(2) interval: PASS
+Maximum absolute row-error bound: 69822771/2048000000 0.03409314990234375
+Leading principal minors (exact positivity checked): [0.11269726220703125, 0.0006597833944480057, 0.00023319027300973877, 0.00010719690591899056]
+Certified lower bound given the height constants: 9/50
+Certified upper bound: 17/10
+Every coordinate has magnitude < 10^214957: PASS

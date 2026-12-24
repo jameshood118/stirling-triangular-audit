@@ -1,0 +1,13 @@
+-3_0 16 branches independent certified bound digits 1564
+-2_0 32 branches independent certified bound digits 1528
+-1_0 32 branches independent certified bound digits 1528
+0_0 16 branches independent certified bound digits 1519
+1_0 32 branches independent certified bound digits 1528
+2_0 32 branches independent certified bound digits 1555
+3_0 16 branches independent certified bound digits 1555
+12_0 16 branches independent certified bound digits 1555
+-2_4 32 branches independent certified bound digits 1528
+-1_2 32 branches independent certified bound digits 1555
+1_2 32 branches independent certified bound digits 1546
+2_4 32 branches independent certified bound digits 1546
+PASS: all 320 independent FLINT lattice reductions; x<10^1564

@@ -1,0 +1,25 @@
+0_0 pattern (0, 0, 0) verified ideal power h= 1
+0_0 pattern (0, 0, 1) verified ideal power h= 1
+0_0 pattern (3, 0, 0) verified ideal power h= 1
+0_0 pattern (3, 0, 1) verified ideal power h= 1
+0_0 exact data ready
+0_0 Independent units [4, 8, 10, 11, 12, 13, 14, 15, 16] index <= 94682329343700144164281508200927305216023768821940043351 invnorm <= 1 C0= 50 maxh 1
+0_0 Matveev starting log bound: 8848655582861110860084507848799897997311796163679579648000000000000000000000000000000000000000000194 H= 1922
+0_0 prepared logs at 1660 digits in 0.12 sec
+0_0 case 0 round 0 x_bound digits 1480 LLL seconds 0.13
+0_0 case 1 round 0 x_bound digits 1480 LLL seconds 0.06
+0_0 case 2 round 0 x_bound digits 1480 LLL seconds 0.08
+0_0 case 3 round 0 x_bound digits 1480 LLL seconds 0.08
+0_0 case 4 round 0 x_bound digits 1480 LLL seconds 0.06
+0_0 case 5 round 0 x_bound digits 1480 LLL seconds 0.07
+0_0 case 6 round 0 x_bound digits 1480 LLL seconds 0.08
+0_0 case 7 round 0 x_bound digits 1480 LLL seconds 0.07
+0_0 case 8 round 0 x_bound digits 1480 LLL seconds 0.06
+0_0 case 9 round 0 x_bound digits 1480 LLL seconds 0.08
+0_0 case 10 round 0 x_bound digits 1480 LLL seconds 0.08
+0_0 case 11 round 0 x_bound digits 1480 LLL seconds 0.1
+0_0 case 12 round 0 x_bound digits 1480 LLL seconds 0.12
+0_0 case 13 round 0 x_bound digits 1480 LLL seconds 0.11
+0_0 case 14 round 0 x_bound digits 1480 LLL seconds 0.07
+0_0 case 15 round 0 x_bound digits 1480 LLL seconds 0.12
+0_0 ALL 16 TESTS COVERED BY PRIOR SIEVE; max digit count 1480

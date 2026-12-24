@@ -1,0 +1,45 @@
+-2_0 pattern (0, 1, 0, 0) verified ideal power h= 1
+-2_0 pattern (0, 1, 0, 1) verified ideal power h= 1
+-2_0 pattern (0, 2, 0, 0) verified ideal power h= 1
+-2_0 pattern (0, 2, 0, 1) verified ideal power h= 1
+-2_0 pattern (1, 1, 0, 0) verified ideal power h= 1
+-2_0 pattern (1, 1, 0, 1) verified ideal power h= 1
+-2_0 pattern (1, 2, 0, 0) verified ideal power h= 1
+-2_0 pattern (1, 2, 0, 1) verified ideal power h= 1
+-2_0 exact data ready
+-2_0 Independent units [0, 8, 9, 10, 11, 13, 14, 15, 16] index <= 35369273785463337056193211803641066284722988798004053488 invnorm <= 1 C0= 48 maxh 1
+-2_0 Matveev starting log bound: 97006257547546567818862083781366892047546667608728207605760000000000000000000000000000000000000000193 H= 2442
+-2_0 prepared logs at 1660 digits in 0.1 sec
+-2_0 case 0 round 0 x_bound digits 1480 LLL seconds 0.11
+-2_0 case 1 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 2 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 3 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 4 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 5 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 6 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 7 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 8 round 0 x_bound digits 1480 LLL seconds 0.09
+-2_0 case 9 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 10 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 11 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 12 round 0 x_bound digits 1480 LLL seconds 0.06
+-2_0 case 13 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 14 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 15 round 0 x_bound digits 1480 LLL seconds 0.06
+-2_0 case 16 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 17 round 0 x_bound digits 1480 LLL seconds 0.06
+-2_0 case 18 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 19 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 20 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 21 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 22 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 23 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 24 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 25 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 26 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 27 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 28 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 29 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 30 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 case 31 round 0 x_bound digits 1480 LLL seconds 0.07
+-2_0 ALL 32 TESTS COVERED BY PRIOR SIEVE; max digit count 1480

@@ -1,0 +1,12 @@
+map1 := map< PowerStructure(RngOrd) -> Integers() | order :-> BachBound(order) div 10 >;
+map2 := map< PowerStructure(RngOrd) -> Integers() | order :-> MinkowskiBound(order) >;
+SetClassGroupBoundMaps(map1,map2);
+Q<x> := PolynomialRing(Rationals());
+f := x^6+x^5-3*x^4-x^3+2*x^2+6;
+C := HyperellipticCurve(6*f); J := Jacobian(C);
+G,m,finite,proved,r := MordellWeilGroupGenus2(J);
+G; finite; proved; r;
+B:=[J![C![-2,6,1],C![1,-6,1]],J![C![0,6,1],C![1,-6,1]],J![C![-1,6,1],C![1,-6,1]],J![C![-2,-6,1],C![-3,42,1]]];
+assert finite and proved and r eq 4;
+assert [m(G.i):i in [1..Ngens(G)]] eq B;
+print "Full basis identity and proof flags verified";
