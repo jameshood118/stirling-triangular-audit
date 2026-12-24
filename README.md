@@ -1,5 +1,8 @@
 # Stirling-Triangular Uniqueness — Clean-Room Verification & Zenodo Archive
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25608268.svg)](https://doi.org/10.5281/zenodo.25608268)
+
+
 > Brian — ran a clean-room reproduction on Eisold_Stirling_Triangular_Review_Package.zip in an isolated Ubuntu WSL2 environment with pinned dependencies (Python 3.12.3, cypari2 2.2.4, python-flint 0.9.0, numpy 2.3.5, sympy 1.14.0, g++ -std=c++17 -O3), assertions enabled.
 >
 > Results:
