@@ -4,9 +4,11 @@ title: "Triangular numbers on the third near-diagonal of the Stirling triangle (
 type: software
 authors:
   - family-names: Eisold
+  orcid: "https://orcid.org/0009-0000-7909-6807"
     given-names: Brian
 contributors:
   - family-names: Hood
+  orcid: "https://orcid.org/0009-0002-6456-7295"
     given-names: James Jerrell
     affiliation: "Saiph House LLC"
     role: researcher

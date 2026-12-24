@@ -5,14 +5,16 @@
   "description": "Computer-assisted proof candidate by Brian Eisold for Conjecture 1 of Bazso, Mezo, Pinter, and Tengely (2025), paired with independent clean-room verification logs by James Jerrell Hood (Saiph House LLC). Non-Magma pipeline reproduced byte-for-byte; Magma V2.30-1 Lemma 8 certification remains an open external dependency.",
   "creators": [
     {
-      "name": "Eisold, Brian"
+      "name": "Eisold, Brian",
+      "orcid": "0009-0000-7909-6807"
     }
   ],
   "contributors": [
     {
       "name": "Hood, James Jerrell",
       "affiliation": "Saiph House LLC",
-      "type": "Researcher"
+      "type": "Researcher",
+      "orcid": "0009-0002-6456-7295"
     }
   ],
   "license": "CC-BY-4.0",
