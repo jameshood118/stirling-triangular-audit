@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project_context_override id="STIRLING_TRIANGULAR_AUDIT" parent_master="SaiphHouse_Context.xml" version="1.0.0">
+  <metadata>
+    <owner>James Jerrell Hood (jameshood118)</owner>
+    <purpose>Isolated clean-room verification harness for Brian Eisold's Stirling-triangular uniqueness proof candidate (19 Dec 2026).</purpose>
+    <source_package_sha256>a657d554e253aaf0fb370b469949ff98524c5ecdf8478f7462549123f7825366</source_package_sha256>
+  </metadata>
+  <build_and_execution>
+    <venv>.venv (uv-managed)</venv>
+    <verification_command>bash scripts/precheck.sh</verification_command>
+  </build_and_execution>
+  <exclusions_and_invariants>
+    <invariant>Do not mutate extracted files inside audit/; record all local runs and diffs under logs/.</invariant>
+    <invariant>Keep Python assertions enabled (no -O) and C++ assertions enabled (no -DNDEBUG).</invariant>
+  </exclusions_and_invariants>
+  <delta_log>
+    <entry version="1.0.0" timestamp="2026-12-24T08:10:00-05:00">Initial clean-room verification harness scaffolded.</entry>
+  </delta_log>
+</project_context_override>
