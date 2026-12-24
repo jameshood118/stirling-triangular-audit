@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this verification harness or proof candidate, please cite it using these metadata."
+title: "Triangular numbers on the third near-diagonal of the Stirling triangle (Proof Candidate & Clean-Room Verification)"
+type: software
+authors:
+  - family-names: Eisold
+    given-names: Brian
+contributors:
+  - family-names: Hood
+    given-names: James Jerrell
+    affiliation: "Saiph House LLC"
+    role: researcher
+license: CC-BY-4.0
+repository-code: "https://github.com/jameshood118/stirling-triangular-audit"
+date-released: 2026-12-24
