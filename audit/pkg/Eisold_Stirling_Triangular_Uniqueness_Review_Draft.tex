@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Triangular numbers on the third near-diagonal of the Stirling triangle},pdfauthor={Brian Eisold (provisional review draft)},pdfsubject={Computer-assisted proof candidate for Conjecture 1 of Bazso, Mezo, Pinter and Tengely},pdfkeywords={Stirling numbers, triangular numbers, hyperelliptic curves, logarithmic forms}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Stirling--triangular uniqueness}
+\fancyhead[R]{\small Review draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\bit}{\operatorname{bitlen}}
+\newcommand{\height}{\widehat h}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\allowdisplaybreaks[2]
+\title{\bfseries Triangular numbers on the third near-diagonal\\ of the Stirling triangle}
+\author{Brian Eisold\\\small AI-assisted research draft for mathematical review}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{center}
+\small\textit{Computer-assisted proof candidate; not submitted or independently peer reviewed.}
+\end{center}
+\begin{abstract}
+A conjecture of Bazs\'o, Mez\H{o}, Pint\'er and Tengely asserts that the only solution of \(S(n,n-3)=\binom{r}{2}\) for integers \(n\ge6,\ r\ge2\) is \((n,r)=(14,364)\).
+We present a computer-assisted argument. A sextic-field descent gives twelve square classes. Passing to pair fields yields eighty conjugate ideal patterns; a finite-index relative-unit argument and explicit real logarithmic forms give a bound without requiring complete class or unit groups in the auxiliary degree-thirty fields. Interval-certified logarithms and exact lattice inequalities give \(x=n-2<10^{1564}\). An explicit Kummer-height estimate, a certified Mordell--Weil basis, and a finite Jacobian sieve then reduce the problem to twenty-two divisor identities. The only admissible integral first coordinate is \(x=12\), giving the value \(66066\). Verification programs and recorded outputs accompany the manuscript. The principal remaining software dependency is Magma's full Mordell--Weil group certification; the argument is a proof candidate pending independent scrutiny.
+\end{abstract}
+\noindent\textbf{Keywords:} Stirling numbers of the second kind; triangular numbers; hyperelliptic integral points; logarithmic forms; Mordell--Weil sieve.\\
+\textbf{MSC 2020:} 11D25, 11G30, 11J86, 05A18.
+
+\section{Statement and arithmetic reduction}
+Let \(S(n,k)\) denote the Stirling number of the second kind.
+\begin{theorem}[Stirling--triangular uniqueness, candidate]\label{th:main}
+For integers \(n\ge6\) and \(m\ge1\),
+\[
+ S(n,n-3)=\frac{m(m+1)}2
+ \quad\Longleftrightarrow\quad (n,m)=(14,363).
+\]
+The common value is \(66066\).
+\end{theorem}
+This is precisely Conjecture 1 of \cite{BMPT}, with their index \(r=m+1\).
+We credit its authors and do not assert publication priority or the absence of subsequent work. The argument below distinguishes theoretical implications from finite computations, with verification material identified in Appendix~\ref{sec:repro}.
+
+A partition into \(n-3\) parts has either one block of size four, a triple and a pair, or three pairs, with remaining blocks singletons. Therefore
+\begin{align}
+ S(n,n-3)&=\binom n4+10\binom n5+15\binom n6\\
+ &=\frac{n(n-1)(n-2)^2(n-3)^2}{48}.\label{eq:stir}
+\end{align}
+Set \(x=n-2\), \(y=2m+1\). Then the equation becomes
+\begin{equation}
+ f(x)=6y^2,\qquad f(X)=X^6+X^5-3X^4-X^3+2X^2+6.
+ \label{eq:f}
+\end{equation}
+Indeed \(f(X)=(X+2)(X+1)X^2(X-1)^2+6\). We have \(x\ge4\) and \(y\ge3\) odd. Work more generally with integral points on
+\begin{equation}
+ \mathcal C:\ z^2=6f(x),\qquad z=6y.\label{eq:curve}
+\end{equation}
+The proof has two distinct tasks: an effective global bound on \(x\), followed by a sieve in a provably finite box of Jacobian coefficients.
+
+\begin{lemma}[Initial bound]\label{lem:initial}
+Every solution of \eqref{eq:f} with \(x\ge4\) has \(\log x<10^{429912}\).
+\end{lemma}
+\begin{proof}
+Apply Theorem 2.2 of B\'erczes, Evertse and Gy\H{o}ry \cite{BEG} to \(f(x)=6y^2\); the polynomial is square-free (Lemma~\ref{lem:K}). Over \(\QQ\) with only the archimedean place in \(S\), the degree is 6, \(s=1\), \(P_S=1\), \(|D_\QQ|=1\), and the augmented coefficient height is \(\log 6\). This gives
+\[
+ \log x\le24^{212\cdot6^4}6^{50\cdot6^4}
+ =24^{274752}6^{64800}<10^{429912}.
+\]
+The last inequality follows from \(24^{1000}<10^{1381}\), \(6^{1000}<10^{779}\) and an exact rational exponent comparison in \texttt{verify\_global\_descent.py}.
+\end{proof}
+
+\section{Square-class descent}
+Let \(\theta\) be a root of \(f\) and \(K=\QQ(\theta)\).
+\begin{lemma}[Sextic arithmetic]\label{lem:K}
+The field \(K\) has degree 6, signature \((0,3)\), ring of integers \(\ZZ[\theta]\), and discriminant
+\[
+ \disc(f)=-108250992=-2^4 3^4\cdot101\cdot827.
+\]
+The class group has 2-rank at most one (in fact, cyclic of order two).
+\end{lemma}
+\begin{proof}
+The polynomial is irreducible modulo 5 (the gcds with \(X^{5^j}-X\) for \(j=1,2,3\) are all 1). Exact root counting gives no real zeros. The discriminant follows from a resultant. Dedekind's index criterion at 2 and 3 certifies maximality; no other prime divides the index because its exponent in the discriminant is at most one. The reductions are
+\[
+ f\equiv X^3(X+1)^3\pmod2,\qquad
+ f\equiv X^2(X-1)^3(X+1)\pmod3.
+\]
+The Minkowski bound is less than 332. Among the 67 generating prime ideals of norm at most 331, 66 independent principal-ideal relations modulo 2 are certified in \texttt{verify\_global\_descent.py}, proving the 2-rank bound. The alternate script \texttt{verify\_descent\_independent.py} obtains the cyclic group of order two with PARI's \texttt{bnfcertify}.
+\end{proof}
+Define the subgroup
+\[
+ H=\{\alpha\in K^\times/K^{\times2}:v_{\mathfrak p}(\alpha)\equiv0\pmod2
+ \text{ for every finite prime }\mathfrak p\}.
+\]
+Writing \((\alpha)=\mathfrak a^2\) gives the exact sequence
+\[
+ 1\longrightarrow\OO_K^\times/\OO_K^{\times2}
+ \longrightarrow H\longrightarrow\Cl(K)[2]\longrightarrow1.
+\]
+The unit rank is two and the root-of-unity factor has two square classes, so \(|H|\le16\). The elements
+\[
+ g_1=-1,\quad g_2=\theta^2-9,\quad
+ g_3=\theta^2-12\theta,\quad g_4=\theta^2+1
+\]
+have even valuations everywhere, verified by exact ideal arithmetic. The quadratic residue tests at the degree-one primes \((19,\theta-10),(23,\theta-14),(31,\theta-6),(31,\theta-20)\) give independent rows over \(\mathbb F_2\), with bit masks \(7,5,15,9\) in the displayed generator order (\texttt{local\_bad.py}). Hence these four classes generate \(H\).
+
+\begin{proposition}[Twelve square classes]\label{prop:classes}
+For any solution of \eqref{eq:f}, there are \(\xi\in K^\times\) and a row \((a,k,r)\) of Table~\ref{tab:classes} such that
+\[
+ x-\theta=\delta\xi^2,\ \ \delta=(a-\theta)G_k,\ \ x\equiv r\pmod{24},
+\]
+where \(G_0=1,\ G_2=g_2,\ G_4=g_3\).
+\end{proposition}
+\begin{proof}
+As \(\OO_K=\ZZ[\theta]\), if a rational prime \(p\) divides \(f(x)\), exactly one prime above \(p\) divides \(x-\theta\), corresponding to the linear factor \(X-x\) modulo \(p\). Its residue degree is one. Because \(\Nm_{K/\QQ}(x-\theta)=6y^2\), the ideal valuations are even except at the primes over 2 and 3 dividing \(x-\theta\). Take \(a\in\{-2,-1,0,1,2,3\}\) congruent to \(x\) modulo 6. The values \(f(a)/6\) are squares. Thus \(\eta=(x-\theta)/(a-\theta)\) has even valuations everywhere, giving at most 96 classes before local tests.
+
+At either ramified prime over 3, \(\eta\) is a unit of residue 1: when the prime divides \(a-\theta\), its valuation there is one (from the norm and residue degree), while the shift \(x-a\) has valuation at least the ramification index; otherwise \(a-\theta\) is a unit. The quadratic residue characters of the normalized \(g_i\) are \((1,0,0,0)\) and \((1,0,0,1)\), with 1 for a nonsquare. Thus the exponents of \(g_1,g_4\) vanish.
+
+At both primes over 2, \(\eta\) is a unit by the same argument, and the normalized representatives \(g_2/(\theta-1)^2,\ g_3/\theta^2\) are units there. For each remaining exponent choice, the product of \(\eta\) with the normalized representatives must be a square modulo 8 in
+\[
+ (\ZZ/8\ZZ)[T]/(f(T)).
+\]
+The independent test enumerates the squares of all \(8^6=262144\) elements, obtaining 784 distinct squares. Testing \(x\) modulo 16 suffices to determine the normalized residue (the shift by 16 has valuation at least 12, and the denominator has valuation at most one). Combining with \(x\equiv a\pmod3\) gives the twelve alternatives in the first three columns of Table~\ref{tab:classes}. Use the exact identities
+\[
+ (0-\theta)G_4=(12-\theta)\theta^2,\quad
+ (3-\theta)G_2=(-3-\theta)(\theta-3)^2
+\]
+to simplify two representatives as in the fourth column.
+\end{proof}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrcrrr}
+\toprule
+Orig. \(a\)&Orig. \(k\)&\(r\bmod24\)&Used \((a,k)\)&Ideals&Branches&Digits\\
+\midrule
+3&2&21&\((-3,0)\)&4&16&1564\\
+-2&0&22&\((-2,0)\)&8&32&1528\\
+-1&0&23&\((-1,0)\)&8&32&1528\\
+0&0&0&\((0,0)\)&4&16&1519\\
+1&0&1&\((1,0)\)&8&32&1528\\
+2&0&2&\((2,0)\)&8&32&1555\\
+3&0&3&\((3,0)\)&4&16&1555\\
+0&4&12&\((12,0)\)&4&16&1555\\
+-2&4&10&\((-2,4)\)&8&32&1528\\
+-1&2&17&\((-1,2)\)&8&32&1555\\
+1&2&7&\((1,2)\)&8&32&1546\\
+2&4&14&\((2,4)\)&8&32&1546\\
+\midrule
+\multicolumn{4}{r}{Totals / maximum}&80&320&1564\\
+\bottomrule
+\end{tabular}
+\caption{Square classes and later certified ideal/logarithmic branches. Digits is an upper bound for the number of decimal digits of \(x\). Classes are necessary conditions, not assertions of solubility.}\label{tab:classes}
+\end{table}
+
+\section{Pair fields and relative norm equations}
+For a row of Table~\ref{tab:classes} choose distinct roots \(\theta_i,\theta_j\), and write
+\[
+ s=\theta_i+\theta_j,\quad p=\theta_i\theta_j,\quad
+ D=s^2-4p,\quad F=\QQ(s).
+\]
+The polynomial of pair sums is
+\begin{align*}
+ q(S)={}&S^{15}+5S^{14}-2S^{13}-40S^{12}-26S^{11}+110S^{10}\\
+ &-52S^9-608S^8-283S^7+961S^6+806S^5\\
+ &-368S^4-1392S^3-1032S^2-348S-36.
+\end{align*}
+It is irreducible, with signature \((3,6)\). The product \(p\) belongs to \(F\), since the monic gcd of \(f(T)\) and \(f(s-T)\) in \(F[T]\) is the quadratic \(T^2-sT+p\). The exact pair-sum and product computations are supplied in the pair-field and exact-data verifiers. In particular \(\Nm_{F/\QQ}(D)=\disc(f)\). Set
+\[
+ d=\delta_i\delta_j,\qquad E=F(\sqrt d).
+\]
+The subscripts indicate evaluation at the corresponding roots. Explicitly
+\[
+ d=(a^2-as+p)\begin{cases}
+ 1&k=0,\\
+ p^2-9(s^2-2p)+81&k=2,\\
+ p(p-12s+144)&k=4.
+ \end{cases}
+\]
+For each row the exact data verify \([E:F]=2\), signature \((6,12)\), and an even integral defining polynomial of degree 30 with involution \(\bar t=-t\) fixing \(F\). In particular \(d\) is not a square in \(F\) but is a square in the supplied field \(E\).
+
+Given a solution of Proposition~\ref{prop:classes}, put
+\[
+ A=2x-s+2\sqrt d\,\xi_i\xi_j.
+\]
+The symmetric product \(\xi_i\xi_j\) belongs to \(F\), since \(\xi\) has a rational polynomial representation in \(\theta\). Moreover \((\sqrt d\,\xi_i\xi_j)^2=(x-\theta_i)(x-\theta_j)\) is integral, so \(A\in\OO_E\). Direct calculation gives
+\begin{equation}
+ A\bar A=D,\qquad A+\bar A=4x-2s.\label{eq:norm}
+\end{equation}
+
+\begin{proposition}[Eighty ideal patterns]\label{prop:ideals}
+Up to conjugation, the principal ideal \((A)\) lies among the eighty patterns counted in Table~\ref{tab:classes}. For each pattern \(I\) the certificate gives an integer \(h\ge1\) and \(\gamma\in E^\times\) with
+\[
+ \gamma\bar\gamma=1,\qquad
+ (\gamma)=(I/\bar I)^h,
+\]
+possibly after conjugating \(I\).
+\end{proposition}
+\begin{proof}
+Factor \((D)\) in each field. At a conjugation-fixed prime of exponent \(e\), \eqref{eq:norm} forces exponent \(e/2\) in \((A)\). At a distinct conjugate prime pair of common exponent \(e\), the exponents are \(t,e-t\), \(0\le t\le e\). At split pairs over 3, \(e\) is odd, so their minimum equals the valuation of the trace \(4x-2s\). The verifier establishes
+\[
+ v_{\mathfrak p}(4r-2s)<v_{\mathfrak p}(96)
+\]
+for the row residue \(r\), with the same trace valuation at the conjugate prime. Therefore this minimum depends only on the row residue mod 24. At the unique split prime pair over 101 the exponent is one, so orienting this pair selects one representative per orbit with no fixed orbits. All other split pairs use every possible exponent. Exact ideal arithmetic gives four patterns for each row with \(3\mid r\) and eight otherwise.
+
+The program \texttt{verify\_exact\_data.py} matches the witnesses bijectively to these exact ideal orbits, verifies all eighty norm and ratio-ideal identities, and checks every exported unit. This does not require completeness of computed class groups in \(E\).
+\end{proof}
+Orient \(A\) so that \((A)=I\) matches the witness. Now
+\[
+ B=A/\bar A=A^2/D,\qquad u=B^h/\gamma
+\]
+is a norm-one unit. This avoids needing a principal generator of each possible ideal.
+
+\section{Finite-index relative-unit lattice}\label{sec:log}
+The norm-one unit group of \(E/F\) has free rank nine: the unit ranks are 17 and 8, and norms contain all squares of embedded \(F\)-units. Select one archimedean place of \(E\) above each place of \(F\). The nine logs of absolute values determine the remaining logs by negation; the kernel is torsion. Let \(\mathcal L\subset\RR^9\) be the full relative log lattice. The certificate uses nine exact norm-one units \(\epsilon_j\) with log matrix \(U\) having their logs as columns. A certified interval determinant excludes zero, hence the generated sublattice has full rank.
+
+\begin{lemma}[Index bound]\label{lem:index}
+Set \(J=1+\lceil|\det U|120000^9\rceil\), using a certified upper endpoint.
+For every norm-one unit \(u\) there exist \(1\le k\le J\), integers \(b_j\), and a root of unity \(\zeta\) such that \(u^k=\zeta\prod_{j=1}^9\epsilon_j^{b_j}\).
+\end{lemma}
+\begin{proof}
+Voutier's lower bound as in \cite[Lemma 4.2]{BMSST} gives \(\deg(v)h(v)>1/1000\) for a nontorsion algebraic unit in the degree-30 field. Here \(h(v)\) is absolute logarithmic Weil height. For the nine-coordinate log vector \(\ell\),
+\[
+ h(v)=(|\ell_1|+|\ell_2|+|\ell_3|+
+ 2\textstyle\sum_{i=4}^9|\ell_i|)/30\le\norm{\ell}_2/5.
+\]
+Since \(\deg(v)\le30\), every nonzero relative log vector has length greater than \(1/6000\). Translates by \(\mathcal L\) of the cube of side \(1/120000\) have disjoint interiors (its diagonal is \(3/120000\)). The full lattice covolume is at least \(120000^{-9}\), so the generated sublattice has index at most \(J\). The order of the class of the log of \(u\) in this finite quotient gives \(k\); the torsion factor accounts for zero logarithms.
+\end{proof}
+Every root of \(f\) has modulus at most 7 by the Cauchy bound. Thus for \(x\ge4\), at every embedding, \(|A|,|\bar A|\le4x+28\le11x\).
+Since \(B=A^2/D\), \(B^{-1}=\bar A^2/D\), its logarithms are bounded in absolute value by \(2(\log x+3)+|\log|D||\).
+Let \(h_*\) be the largest integer \(h\) amongst the witnesses for a given field, and choose integer bounds
+\[
+ R>\norm{U^{-1}}_\infty,\qquad
+ C_0\ge30+\max_\sigma|\log|\sigma D||+
+                  \max_{\sigma,\gamma}|\log|\sigma\gamma||,
+\]
+over the nine selected places. For any \(L>\log x\), the logarithmic unit relation \(u^k=\zeta\prod\epsilon_j^{b_j}\), with \(u=B^h/\gamma\), implies
+\begin{equation}
+ \max(|b_1|,\ldots,|b_9|,k)\le
+ M=JR(2h_*L+h_*C_0+C_0)+J.
+ \label{eq:M}
+\end{equation}
+All constants use certified ball upper enclosures.
+
+\subsection{A nonzero small logarithmic form}
+At a real place of \(F\) the two roots are complex conjugates \(\theta_i=a_0+ib_0,\theta_j=a_0-ib_0\); the larger real value of \(A\) above that place is
+\[
+ A_+=4x-2s+\frac{2b_0^2}{\sqrt{(x-a_0)^2+b_0^2}+x-a_0}.
+\]
+For \(x\ge100\) the remainder is positive and at most \(49/(x-7)\). Exact Sturm isolation of the three real pair sums shows that distinct sums differ by more than 2. Thus the larger values at two different real places differ (the leading terms differ by more than 4, and the remainder difference is less than 1). Both exceed \(4x-28\); their difference is at most \(56+49/(x-7)\). By the mean value theorem,
+\[
+ 0<|\log(A_\sigma/A_\tau)|<20/x.
+\]
+Here \(\sigma,\tau\) are the embeddings giving the larger value above the respective places; there are four sign choices for the two embeddings. Define
+\[
+ \lambda_j=\log\left|\frac{\sigma\epsilon_j}{\tau\epsilon_j}\right|,
+ \quad
+ \lambda_{10}=\log\left|\frac{\sigma\gamma}{\tau\gamma}\right|
+ +h\log\left|\frac{\sigma D}{\tau D}\right|.
+\]
+Taking the log of the absolute-value ratio in the unit relation gives
+\begin{equation}
+ \Lambda=\sum_{j=1}^9b_j\lambda_j+k\lambda_{10}
+ =2hk\log(A_\sigma/A_\tau),\qquad
+ 0<|\Lambda|<40hJ/x.
+ \label{eq:form}
+\end{equation}
+Nonvanishing here is a theoretical consequence of distinct large roots, not a numerical hypothesis.
+
+\subsection{Matveev reduction}
+The ten positive algebraic log arguments lie in a real compositum of two embeddings of \(E\), of degree at most 900. For a rational polynomial expression \(\alpha=P(t)/Q\) in the integral generator, with \(\deg P\le29,\ Q>0\), let \(S\) be the sum of absolute integer coefficients of \(P\), and \(R_0=1+\max|c_i|\) for the defining monic polynomial. Integrality at finite places and the Cauchy root bound at infinite places give
+\[
+ h(\alpha)\le\bit(Q)+\bit(S)+29\bit(R_0)+1.
+\]
+The product and quotient inequalities for height give a common upper bound \(H\) for the ten log arguments: take twice the largest bound for the unit heights or for \(h(\gamma)+h\,h(D)\). The notation \(h(\cdot)\) here denotes height, whereas the coefficient \(h\) is the witness exponent. Absolute real logs are also at most \(900H\).
+
+Apply the real-field explicit product-minus-one version of Matveev's theorem, e.g. \cite[Theorem 9.4]{BMS}. With at most ten nontrivial arguments, degree at most 900, and height parameters at most \(900H\), the following integer dominates its constant:
+\[
+ C_{\rm Mat}=3\cdot30^{13}\cdot10^5\cdot900^2\cdot10(900H)^{10}.
+\]
+Let \(M_0\) be given by \eqref{eq:M} using \(L=10^{429912}\) from Lemma~\ref{lem:initial}. For \(|\Lambda|<1\), we have
+\(|e^\Lambda-1|\le3|\Lambda|<120hJ/x\). Matveev gives
+\begin{equation}
+ \log x<L_1=C_{\rm Mat}(\bit(M_0)+2)+\bit(120h_*J)+2.
+ \label{eq:L1}
+\end{equation}
+If \(|\Lambda|\ge1\), \eqref{eq:form} already gives \(x<40hJ\), which suffices. Thus \eqref{eq:L1} holds for \(x\ge100\).
+
+\subsection{Exact lattice inequality}
+Recalculate \(M\) with \(L_1\). For each pattern and embedding sign choice put \(C=10^{10\operatorname{digits}(M)+20}\). Certified Arb root isolation and interval arithmetic give unique integers \(a_j=\lfloor C\lambda_j+1/2\rfloor\). The program checks that some \(a_j\ne0\); permute so \(a_{10}\ne0\). Use a row basis
+\[
+ P=\begin{pmatrix}I_9&(a_1,\ldots,a_9)^{\mathsf T}\\
+ 0&a_{10}\end{pmatrix}.
+\]
+The (permuted) coefficient row \(c=(b_1,\ldots,b_9,k)\) gives the nonzero lattice vector \(v=cP\), since \(k\ge1\) and \(P\) is invertible. The first nine coordinates are bounded by \(M\), and the final coordinate differs from \(C\Lambda\) by at most \(5M\).
+FLINT row-LLL proposes a basis \(W=TP\). The script checks \(TP=W\), \(|\det T|=1\), and evaluates
+\[
+ D_*=\max_{1\le j\le10}\sum_{i=1}^{10}((W^{-1})_{ij})^2
+\]
+over exact rationals. Since \(vW^{-1}\) has a nonzero integer coordinate, Cauchy--Schwarz yields \(\norm{v}_2^2\ge1/D_*\). Subtracting the first-nine-coordinate contribution gives the certified lower bound
+\[
+ d_*=\left\lfloor\sqrt{1/D_*-9M^2}\right\rfloor-5M-2
+ \ \le C|\Lambda|,
+\]
+whenever the radicand is positive. The extra two units provide a safety margin; no assertion about approximate LLL quality is required.
+
+\begin{proposition}[Global logarithmic bound]\label{prop:global}
+Every solution of \eqref{eq:f} with \(x\ge4\) has \(x<10^{1564}\).
+\end{proposition}
+\begin{proof}
+The independent verifier \texttt{verify\_log\_independent.py} checks all 320 branches. Each has \(d_*>0\); by \eqref{eq:form},
+\[
+ x\le1+\left\lfloor40hJC/d_*\right\rfloor.
+\]
+Maximum digit counts for these integers are in Table~\ref{tab:classes}. The largest is 1564. Values \(x<100\) satisfy the bound trivially. The more conservative bound from the second FLINT implementation is used here, rather than the original PARI column-LLL 1525-digit cutoff.
+\end{proof}
+
+\section{Reduction to a finite Jacobian box}
+Let \(J_{\mathcal C}\) be the Jacobian of the smooth genus-two curve \eqref{eq:curve}, and \(P_0=(0,6)\).
+\begin{lemma}[Certified Mordell--Weil basis]\label{lem:mw}
+The group \(J_{\mathcal C}(\QQ)\) is free of rank four with ordered basis
+\begin{align*}
+ B_1&=[(-2,6)-(1,-6)],& B_2&=[(0,6)-(1,-6)],\\
+ B_3&=[(-1,6)-(1,-6)],& B_4&=[(-2,-6)-(-3,42)].
+\end{align*}
+\end{lemma}
+\begin{proof}[Computational certification]
+The Magma function \texttt{MordellWeilGroupGenus2} was executed in V2.30-1 and returned \(\ZZ^4\), both the finite-index and proved flags true, and rank upper bound 4. An exact assertion verified the ordered images of the generators against these four divisors. For a second execution, \texttt{SetClassGroupBoundMaps} explicitly selected the Minkowski bound for final class-group certification, with a Bach bound used only for discovery. See \texttt{magma\_basis\_recheck.m}, its observed log and the Magma handbook \cite{Magma}. This is the principal full-group certification treated as a software dependency here: the rank and saturation algorithms have not been independently reimplemented. Trivial rational torsion is also checked independently by the orders of good reductions.
+\end{proof}
+
+\subsection{Explicit two-sided height gap}
+Use the Kummer coordinates for a pair \((x_1,z_1),(x_2,z_2)\), with first coordinates \((1,x_1+x_2,x_1x_2)\).
+Let \(h_K\) be the logarithmic projective height and normalize
+\(\height(D)=\lim_{j\to\infty}4^{-j}h_K(2^j D)\).
+Let \(\Delta\) denote the quartic duplication map.
+
+\begin{lemma}[Height comparison]\label{lem:height}
+For \(D\in J_{\mathcal C}(\QQ)\), \(|h_K(D)-\height(D)|<23\).
+\end{lemma}
+\begin{proof}
+Apply Stoll's formulas \cite[Theorem 6.1 and equations (7.1), (10.1), (10.2)]{Stoll} to the binary sextic \(F_6=6f\). The product of finite-place norm ratios is at least
+\[
+ (16|\disc(F_6)|)^{-1}=1/104728376551145472,
+\]
+and at most one for primitive integral Kummer coordinates. For the archimedean comparison, form the ten quadratic polynomials \(y_T(k)\) in Stoll's formulas. Represent them by a matrix \(Y\) on the ten degree-two monomials
+\[
+ (k_1^2,k_2^2,k_3^2,k_4^2,k_1k_2,k_1k_3,k_1k_4,k_2k_3,k_2k_4,k_3k_4).
+\]
+Let \(B\) have rows giving the identity \(y_T(k)^2=B_T\Delta(k)\) on the Kummer surface.
+Certified complex-root intervals, matrix inversions, and absolute row sums establish the inequalities
+\[
+ \norm{k}_\infty^4\le1341\norm{\Delta(k)}_\infty,\qquad
+ \norm{\Delta(k)}_\infty\le785085987\norm{k}_\infty^4.
+\]
+For the first inequality use the four diagonal monomial rows of \(Y^{-1}\) and the row norms of \(B\); for the second invert a nonsingular four-row minor of \(B\) and bound each quadratic by its row sum times \(\norm{k}_\infty^2\). The checks are in \texttt{verify\_height\_constant.py}. Stoll's coordinate convention is converted by changing the sign of the second Kummer coordinate in input and output, preserving norms. Seven independent exact rational duplication tests check this conversion.
+
+The height defect \(h_K(2D)-4h_K(D)\) is bounded below by the logarithm of the product of the lower norm ratios and above by the logarithm of the upper archimedean norm ratio. Summing its telescoping series (geometric factor \(1/3\)) gives the stated absolute gap. These intentionally loose constants use no numerical maximization or Magma height estimates.
+\end{proof}
+
+\subsection{The positive definite form}
+The canonical height is quadratic. For each \(R=B_i\) or \(B_i+B_j\), compute \(64R\) using exact Cantor arithmetic over \(\QQ(\theta)\), on the odd-degree model obtained by moving a Weierstrass point to infinity. On conversion back, primitive integral Kummer coordinates have sup norms of bit lengths as in Table~\ref{tab:bits}.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c|rrrr}
+\toprule
+\(i\backslash j\)&1&2&3&4\\
+\midrule
+1&1951&2629&9135&8585\\
+2&&2082&6125&12616\\
+3&&&5890&11270\\
+4&&&&8230\\
+\bottomrule
+\end{tabular}
+\caption{Exact bit lengths at \(64B_i\) (diagonal) and \(64(B_i+B_j)\) (off diagonal), verified by \texttt{verify\_height\_64.py}.}\label{tab:bits}
+\end{table}
+With \(l=693147/10^6<\log2<693148/10^6=u\), a bit length \(b\) and Lemma~\ref{lem:height} give
+\[
+ \frac{(b-1)l-23}{4096}\le\height(R)\le\frac{bu+23}{4096}.
+\]
+The log bounds are certified by summing the \(2\operatorname{arctanh}(1/3)\) series with a rational tail bound.
+Polarization gives a symmetric rational midpoint \(M_h\) and entrywise error radii \(E_h\) enclosing the Gram matrix. The script \texttt{verify\_height\_pairing.py} checks \(\max_i\sum_j(E_h)_{ij}<1/25\) and positivity of all leading principal minors of \(M_h-(11/50)I_4\). By Sylvester's criterion and the symmetric error operator norm bound,
+\begin{equation}
+ \height\left(\sum_{i=1}^4v_iB_i\right)\ge\frac9{50}\sum_{i=1}^4v_i^2.
+ \label{eq:heightlower}
+\end{equation}
+
+\begin{proposition}[Finite box]\label{prop:box}
+If \(P=(x,z)\in\mathcal C(\ZZ)\) with \(x\ge4\), then \([P-P_0]=\sum_i v_iB_i\) with \(|v_i|\le280\).
+\end{proposition}
+\begin{proof}
+Every integral point of \eqref{eq:curve} has \(6\mid z\), hence \eqref{eq:f} with \(y=z/6\). Proposition~\ref{prop:global} gives \(\log x<1564\log10<4692\).
+The Kummer coordinates of \([P-P_0]\), represented by \(P+\iota(P_0)\) with \(\iota\) the hyperelliptic involution, are
+\[
+ (x^2:x^3:0:72+12z).
+\]
+Since \(x\ge4\), \(f(x)<1.5x^6\), so \(|z|<3x^3\). These integral coordinates have sup norm at most \(38x^3\), so \(h_K([P-P_0])<3\log x+4\) and \(\height([P-P_0])<3\log x+27\).
+Lemma~\ref{lem:mw} gives integral coefficients. Now \eqref{eq:heightlower} yields
+\[
+ \frac9{50}\sum v_i^2<3\cdot4692+27<\frac9{50}\,281^2,
+\]
+giving the claimed bound.
+\end{proof}
+
+\section{The exact finite sieve}
+Enlarge the box to \([-300,300]^4\), containing \(601^4=130466162401\) integer vectors.
+At thirteen good primes \(p\), the group \(J_{\mathcal C}(\mathbb F_p)\) is cyclic of order \(N_p\); under a specified isomorphism to \(\ZZ/N_p\ZZ\), the basis images are the entries \(b_{p,i}\) in Table~\ref{tab:mod}. Let
+\[
+ T_p=\{\text{image of }[Q-P_0]: Q\in\mathcal C(\mathbb F_p)\text{ affine}\}.
+\]
+An integral solution reduces to an affine point at every selected prime, so its coefficient vector must satisfy
+\begin{equation}
+ \sum_i v_i b_{p,i}\pmod{N_p}\in T_p\quad\text{for every selected }p.
+ \label{eq:cong}
+\end{equation}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+\(p\)&\(N_p\)&\(b_{p,1}\)&\(b_{p,2}\)&\(b_{p,3}\)&\(b_{p,4}\)&\(|T_p|\)\\
+\midrule
+503 & 266177 & 1 & 128135 & 107297 & 242723 & 527 \\
+67 & 5827 & 1 & 1721 & 3475 & 1616 & 83 \\
+61 & 3776 & 978 & 1 & 922 & 3312 & 62 \\
+59 & 3892 & 1 & 3428 & 2471 & 1766 & 66 \\
+53 & 2979 & 1 & 2548 & 767 & 982 & 55 \\
+47 & 2865 & 1 & 1773 & 93 & 552 & 58 \\
+43 & 2593 & 1 & 1485 & 520 & 1466 & 56 \\
+37 & 1453 & 1 & 470 & 966 & 629 & 40 \\
+29 & 1212 & 642 & 1 & 114 & 6 & 38 \\
+23 & 927 & 66 & 1 & 290 & 144 & 35 \\
+19 & 383 & 1 & 83 & 357 & 367 & 19 \\
+17 & 417 & 1 & 114 & 199 & 170 & 24 \\
+13 & 201 & 84 & 87 & 1 & 39 & 16 \\
+\bottomrule
+\end{tabular}
+\caption{Reduction-group certificates. The full sets \(T_p\), not just their sizes, are in \texttt{modular\_tables.txt}.}\label{tab:mod}
+\end{table}
+\begin{lemma}[Reduction tables]
+The groups, maps, and full affine residue sets in Table~\ref{tab:mod} satisfy the stated identities.
+\end{lemma}
+\begin{proof}[Computational certification]
+The program \texttt{verify\_group\_orders.py} counts points on the smooth projective curve over \(\mathbb F_p\) and \(\mathbb F_{p^2}\). With counts \(C_1,C_2\), the group order is \(N_p=(C_1^2+C_2)/2-p\).
+A second verifier, \texttt{verify\_jacobian\_tables.py}, works over a finite extension containing a root \(\rho\) of \(f\) (degree 1, 2 or 6), and transforms the model via
+\[
+ t=(x-\rho)^{-1},\qquad w=zt^3.
+\]
+The new degree-five model admits Cantor composition and reduction with degree-at-most-two reduced divisors. Base-field Jacobian points inject into the extension-field Jacobian. In each row, a B\'ezout combination of the four basis images is certified to have exact order \(N_p\), and direct multiplication checks their four coordinates. The script enumerates all affine points and verifies the entire sets of residue images, not simply their cardinalities.
+\end{proof}
+
+\begin{lemma}[Exhaustive box computation]\label{lem:sieve}
+Exactly 22 vectors in \([-300,300]^4\) satisfy \eqref{eq:cong}. They are listed in Table~\ref{tab:points}.
+\end{lemma}
+\begin{proof}
+For the first prime, make buckets for every \((v_1,v_2)\) in the interval squared, indexed by \(b_{p,1}v_1+b_{p,2}v_2\pmod{N_p}\). For every \((v_3,v_4)\) and every element of \(T_p\), visit precisely the complementary bucket. This visits each first-prime hit exactly once; no satisfying vector can be missed. Filter against the other twelve primes using modular arithmetic. The C++17 program \texttt{verify\_finite\_box.cpp} implements this enumeration and checks 22 distinct survivors; \texttt{verify\_box\_survivors.py} checks the entire set.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rrll}
+\toprule
+\(x\)&\(z_+\)&Vector for \((x,-z_+)\)&Vector for \((x,z_+)\)\\
+\midrule
+-3&42&\((1,-1,0,1)\)&\((0,1,1,-1)\)\\
+-2&6&\((0,1,1,0)\)&\((1,-1,0,0)\)\\
+-1&6&\((1,1,0,0)\)&\((0,-1,1,0)\)\\
+0&6&\((1,0,1,0)\)&\((0,0,0,0)\)\\
+1&6&\((0,-1,0,0)\)&\((1,1,1,0)\)\\
+2&18&\((0,0,1,1)\)&\((1,0,0,-1)\)\\
+3&66&\((3,0,0,0)\)&\((-2,0,1,0)\)\\
+12&4362&\((2,4,1,0)\)&\((-1,-4,0,0)\)\\
+\(-9/5\)&\(426/125\)&\((-1,-1,-1,-1)\)&\((2,1,2,1)\)\\
+\(2/5\)&\(762/125\)&\((-1,2,0,-1)\)&\((2,-2,1,1)\)\\
+\(197/677\)&\(1881162798/310288733\)&\((4,4,3,-1)\)&\((-3,-4,-2,1)\)\\
+\bottomrule
+\end{tabular}
+\caption{All 22 surviving vectors and point identities relative to \(P_0\). Three nonintegral first coordinates are genuine survivors of the modular conditions.}\label{tab:points}
+\end{table}
+
+\section{Conclusion of the candidate proof}
+All identities in Table~\ref{tab:points} are verified by \texttt{verify\_rational\_jacobian.py} using exact Cantor arithmetic over \(\QQ(\theta)\), not inferred from congruences.
+The map \(P\mapsto[P-P_0]\) is injective: equality for distinct points would give a nonconstant rational function with divisor \(P-Q\), hence a degree-one map to \(\mathbb P^1\), impossible in genus two. Thus each surviving vector determines the asserted point.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Every admissible solution gives an integral point with \(x\ge4,z>0\). Proposition~\ref{prop:box} and Lemma~\ref{lem:sieve} place its vector among the 22 survivors. The unique integral first coordinate of at least 4 in Table~\ref{tab:points} is 12. Substituting, \(f(12)=6\cdot727^2\), so \(x=12,y=727,n=14,m=363\). Conversely, \(S(14,11)=\binom{364}{2}=66066\), realizing the solution. Subject to verification of the stated computational certificates and mathematical implications, this establishes the asserted uniqueness.
+\end{proof}
+
+\appendix
+\section{Reproducibility and scope of verification}\label{sec:repro}
+The review archive preserves the proof candidate and the later audit. The older nested archives are historical snapshots, not additional assumptions. Data discovery is distinct from verification of the resulting witnesses.
+\begin{longtable}{@{}p{.29\linewidth}p{.67\linewidth}@{}}
+\toprule
+Stage&Verification material and role\\
+\midrule
+\endhead
+Initial bound and sextic field&\texttt{verify\_global\_descent.py}, relation witnesses (prior certificates); exact discriminant, maximality, Minkowski relations, exponent comparison.\\
+Local descent&\texttt{verify\_descent\_independent.py}; PARI class group certification and full mod-8 enumeration; earlier certificates include generator checks.\\
+Pair fields and ideals&\texttt{verify\_exact\_data.py}, twelve JSON data sets; exact norm-one and ratio-ideal identities, orbit coverage, field arithmetic. Pair-field prior package gives root separation and input identities.\\
+Global bound&\texttt{verify\_log\_independent.py}; interval evaluation, exact change of basis and dual norm, all 320 branches. Original \texttt{reduce\_field.py} supplies another route.\\
+Full rational basis&\texttt{magma\_basis\_recheck.m} and observed log; explicit class-group proof bound and flags. Full rank and saturation algorithms remain Magma-dependent.\\
+Height gap and form&\texttt{verify\_height\_constant.py}, \texttt{verify\_height\_64.py}, \texttt{verify\_height\_pairing.py}; interval constants, exact doubling and rational matrix tests.\\
+Group tables and finite box&\texttt{verify\_group\_orders.py}, \texttt{verify\_jacobian\_tables.py}, \texttt{verify\_finite\_box.cpp}, \texttt{verify\_box\_survivors.py}; exact group arithmetic and enumeration.\\
+Remaining point identities&\texttt{verify\_rational\_jacobian.py}; exact number-field divisor arithmetic.\\
+\bottomrule
+\end{longtable}
+Extract the nested audit archive into a clean directory and execute its \texttt{run\_audit.sh} wrapper. It extracts the original proof archive and modular tables. Requirements: Python 3, cypari2 2.2.4 with PARI 2.17.2, python-flint 0.9.0 (Arb), NumPy, SymPy, a C++17 compiler, and standard command-line tools. Keep assertions enabled. A separate run of \texttt{magma\_basis\_recheck.m} in Magma is necessary. The earlier nested packages provide the supplementary input verifiers; see the review README.
+
+\paragraph{External review priorities.}
+Check (i) exact square-class and pair-field coverage, (ii) applications of the cited logarithmic and height bounds, (iii) finite-index, interval and lattice arguments, (iv) full rank and saturation of the rational basis without unproved hypotheses, (v) Kummer conventions and height comparison, and (vi) completeness of the sieve and divisor identities. The computations, though partly reconstructed using different algorithms, have not been independently conducted by an external mathematician. No priority or novelty claim is made.
+
+\paragraph{AI assistance and attribution.}
+Brian Eisold initiated and directed the inquiry, including the original exploration of numerical coincidences and the subsequent adversarial review. ChatGPT (called Atlas in the collaboration) generated the detailed mathematical arguments, code, computations, audit and manuscript. The author attribution on this draft is provisional: a human author must review, understand, and accept responsibility for its claims before submission. The AI is not listed as an author. The conjecture itself is credited to Bazs\'o, Mez\H{o}, Pint\'er and Tengely.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BMPT} A. Bazs\'o, I. Mez\H{o}, \'A. Pint\'er and Sz. Tengely,
+\emph{Singmaster-type results for Stirling numbers and some related diophantine equations},
+Int. J. Number Theory \textbf{21} (2025), 257--269.
+\href{https://doi.org/10.1142/S1793042125500137}{doi:10.1142/S1793042125500137};
+\href{https://arxiv.org/abs/2311.06080}{arXiv:2311.06080} (2023), Conjecture 1.
+\bibitem{BEG} A. B\'erczes, J.-H. Evertse and K. Gy\H{o}ry,
+\emph{Effective results for hyper- and superelliptic equations over number fields},
+Publ. Math. Debrecen \textbf{82} (2013), 727--756.
+\href{https://arxiv.org/abs/1301.7168}{arXiv:1301.7168}.
+\bibitem{BMS} Y. Bugeaud, M. Mignotte and S. Siksek,
+\emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers},
+Ann. of Math. \textbf{163} (2006), 969--1018, Theorem 9.4.
+\href{https://doi.org/10.4007/annals.2006.163.969}{doi:10.4007/annals.2006.163.969}.
+\bibitem{BMSST} Y. Bugeaud, M. Mignotte, S. Siksek, M. Stoll and Sz. Tengely,
+\emph{Integral points on hyperelliptic curves},
+Algebra Number Theory \textbf{2} (2008), 859--885.
+\href{https://arxiv.org/abs/0801.4459}{arXiv:0801.4459}.
+\bibitem{Matveev} E. M. Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers II},
+Izv. Math. \textbf{64} (2000), 1217--1269.
+\bibitem{Stoll} M. Stoll,
+\emph{On the height constant for curves of genus two},
+Acta Arith. \textbf{90} (1999), 183--201.
+\href{https://doi.org/10.4064/aa-90-2-183-201}{doi:10.4064/aa-90-2-183-201}.
+\bibitem{Magma} Magma handbook, documentation of \texttt{MordellWeilGroupGenus2} and \texttt{SetClassGroupBoundMaps}.\\
+\url{https://docs.magma-maths.org/ArithmeticGeometry/HyperellipticCurves/jacobians-number-fields.html}\\
+\url{https://docs.magma-maths.org/GlobalFields/NumberFieldsAndOrders/ideal-class-group.html}.
+\end{thebibliography}
+\end{document}

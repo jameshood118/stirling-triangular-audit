@@ -1,0 +1,56 @@
+[503, 266177, 1, 128135, 107297, 242723, 527, 58261]
+[67, 5827, 1, 1721, 3475, 1616, 83, 4406]
+[61, 3776, 978, 1, 922, 3312, 62, 372]
+[59, 3892, 1, 3428, 2471, 1766, 66, 3736]
+[53, 2979, 1, 2548, 767, 982, 55, 267]
+[47, 2865, 1, 1773, 93, 552, 58, 2726]
+[43, 2593, 1, 1485, 520, 1466, 56, 1623]
+[37, 1453, 1, 470, 966, 629, 40, 451]
+[29, 1212, 642, 1, 114, 6, 38, 1032]
+[23, 927, 66, 1, 290, 144, 35, 668]
+[19, 383, 1, 83, 357, 367, 19, 337]
+[17, 417, 1, 114, 199, 170, 24, 315]
+[13, 201, 84, 87, 1, 39, 16, 77]
+All table counts, checksums and affine-point counts verified.
+R=500 total=1004006004001
+503 1987816782
+67 28316831
+61 466121
+59 7997
+53 182
+47 24
+43 24
+37 24
+29 22
+23 22
+19 22
+17 22
+13 22
+-3 -4 -2 1 UNKNOWN
+-2 0 1 0 known
+-1 -4 0 0 known
+-1 -1 -1 -1 UNKNOWN
+-1 2 0 -1 UNKNOWN
+0 -1 0 0 known
+0 -1 1 0 known
+0 0 0 0 known
+0 0 1 1 known
+0 1 1 -1 known
+0 1 1 0 known
+1 -1 0 0 known
+1 -1 0 1 known
+1 0 0 -1 known
+1 0 1 0 known
+1 1 0 0 known
+1 1 1 0 known
+2 -2 1 1 UNKNOWN
+2 1 2 1 UNKNOWN
+2 4 1 0 known
+3 0 0 0 known
+4 4 3 -1 UNKNOWN
+survivors=22 unknown=6 seconds=14.4026
+Verified rational point pair: -9/5 +/- 426/125
+Verified rational point pair: 2/5 +/- 762/125
+Verified rational point pair: 197/677 +/- 1881162798/310288733
+Checked: log x > 2258509/150 ; hence x > 10^6539.
+This uses the prior certified height inequalities and the Magma group tables.

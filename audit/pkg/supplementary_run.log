@@ -1,0 +1,39 @@
+Global hyperelliptic bound arithmetic: PASS.
+Polynomial irreducible, square-free, totally imaginary; power basis maximal: PASS.
+Minkowski prime ideals: 67
+Independent verified F2 relations: 66
+2-rank of class group at most: 1
+All six residue patterns represented by x=-2,-1,0,1,2,3.
+At most 6 * 8 * 2 = 96 algebraic square classes for x-theta.
+Pair polynomial, quadratic factor, norm, and real-root separation verified.
+(-3, 0, 21) [16, 8, 4]
+(-2, 0, 22) [32, 16, 8]
+(-1, 0, 23) [32, 16, 8]
+(0, 0, 0) [16, 8, 4]
+(1, 0, 1) [32, 16, 8]
+(2, 0, 2) [32, 16, 8]
+(3, 0, 3) [16, 8, 4]
+(12, 0, 12) [16, 8, 4]
+(-2, 4, 10) [32, 16, 8]
+(-1, 2, 17) [32, 16, 8]
+(1, 2, 7) [32, 16, 8]
+(2, 4, 14) [32, 16, 8]
+Ideal-pattern arithmetic verified: [320, 160, 80]
+Independent character rows (p,root,mask): [(19, 10, 7), (23, 14, 5), (31, 6, 15), (31, 20, 9)]
+survive 3-adic condition: 24
+cubic factors modulo 8: [6, 2, 6, 1] [5, 1, 3, 1]
+normalized g2 mod8 [1, 0, 6, 7, 6, 5] g3 mod8 [1, 4, 6, 2, 2, 2]
+square residue counts [28, 28]
+2-adic survivors: 12 [(-2, 0, [6, 14]), (-2, 4, [2, 10]), (-1, 0, [7, 15]), (-1, 2, [1, 9]), (0, 0, [0, 8]), (0, 4, [4, 12]), (1, 0, [1, 9]), (1, 2, [7, 15]), (2, 0, [2, 10]), (2, 4, [6, 14]), (3, 0, [3, 11]), (3, 2, [5, 13])]
+class -2 0 x mod 24: 22 n mod 24: 0
+class -2 4 x mod 24: 10 n mod 24: 12
+class -1 0 x mod 24: 23 n mod 24: 1
+class -1 2 x mod 24: 17 n mod 24: 19
+class 0 0 x mod 24: 0 n mod 24: 2
+class 0 4 x mod 24: 12 n mod 24: 14
+class 1 0 x mod 24: 1 n mod 24: 3
+class 1 2 x mod 24: 7 n mod 24: 9
+class 2 0 x mod 24: 2 n mod 24: 4
+class 2 4 x mod 24: 14 n mod 24: 16
+class 3 0 x mod 24: 3 n mod 24: 5
+class 3 2 x mod 24: 21 n mod 24: 23

@@ -1,0 +1,11 @@
+Observed directly in fresh Magma online calculator session, December 19, 2026.
+Abelian Group isomorphic to Z + Z + Z + Z
+Defined on 4 generators (free)
+true
+true
+4
+Full basis identity and proof flags verified
+2.7s · Magma V2.30-1 | 2.31s | 129.59MB | seed 2497247717
+The result is a fresh reproduction of the original group computation,
+with explicit unconditional final class-group bound maps. It is not
+an independent implementation of Magma's rank/saturation algorithms.

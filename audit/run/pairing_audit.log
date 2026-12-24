@@ -1,0 +1,3 @@
+PASS: canonical height form >= 9/50 * sum(v_i^2)
+PASS: hhat([P-P0]) < 3 log x + 27; every |v_i| < 281.
+The independent radius-300 sieve suffices.
