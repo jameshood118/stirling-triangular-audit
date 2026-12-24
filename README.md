@@ -1,45 +1,41 @@
-# Stirling-Triangular Uniqueness — Clean-Room Audit Rig
+# Stirling-Triangular Uniqueness — Clean-Room Verification & Zenodo Archive
 
-> You've been hit by... you've been hit by... **The Original Generalist.**
+> Brian — ran a clean-room reproduction on Eisold_Stirling_Triangular_Review_Package.zip in an isolated Ubuntu WSL2 environment with pinned dependencies (Python 3.12.3, cypari2 2.2.4, python-flint 0.9.0, numpy 2.3.5, sympy 1.14.0, g++ -std=c++17 -O3), assertions enabled.
+>
+> Results:
+> - SHA256SUMS: 6/6 OK
+> - Unmodified run_audit.sh: exited 0, zero diff against your reproduction_run.log (sextic class group order 2, 12 square classes, 80 ideal orbits, 320 FLINT lattice bounds x < 10^1564, 13 reduction tables, Kummer height gap < 23, 130,466,162,401-vector sieve, exact 22 survivors)
+> - Supplementary verifiers (verify_global_descent.py, verify_pair_inputs.py, local_bad.py): exited 0, zero diff against your supplementary_run.log
+>
+> Committed the signed local logs here: https://github.com/jameshood118/stirling-triangular-audit
+>
+> As you noted in README.md, the only remaining un-reimplemented piece on my side is the external Magma V2.30-1 run of magma_basis_recheck.m for Lemma 8's Mordell–Weil full rank and saturation certification. Everything else reproduced byte-for-byte. Nice work packaging this cleanly.
 
-I don't do "vibes-based" math reviews, and I don't take a PDF's word for it when someone hands me a computer-assisted proof candidate. **Match the box on the paper to the box on the screen.**
+---
 
-When Brian Eisold dropped `Eisold_Stirling_Triangular_Review_Package.zip` — his 19 December 2026 AI-assisted proof candidate for Conjecture 1 of Bazsó, Mező, Pintér, and Tengely ($S(n, n-3) = \binom{r}{2} \iff (n, r) = (14, 364)$, common value `66,066`) — we didn't just nod politely. We built a fresh ext4 box, locked the Python deps, verified the hashes, and pulled the trigger on every single script that doesn't require a proprietary Magma license[cite: 5, 18].
+## Authorship, Verification & AI Provenance
 
-No magic. No hand-waving. Just bare-metal receipts.
+* **Primary Author (Creator):** Brian Eisold — initiated and directed the inquiry, original numerical exploration, adversarial review, and review package curation. Published with the author's explicit authorization (December 24, 2026).
+* **Organizer, Researcher & Independent Verification (Contributor):** James Jerrell Hood (Saiph House LLC) — executed the isolated Ubuntu WSL2 clean-room reproduction, verified hashes and logs, and curated this GitHub/Zenodo archive.
+* **AI Assistance Disclosure:** As documented in the review draft (`docs/Eisold_Stirling_Triangular_Uniqueness_Review_Draft.pdf`), ChatGPT (referred to as Atlas in the collaboration) assisted Brian Eisold in generating mathematical arguments, code, computations, and manuscript text.
+* **Conjecture Credit:** Conjecture 1 (*S(n, n-3) = C(r, 2)* iff *(n, r) = (14, 364)*, common value `66066`) is credited solely to A. Bazsó, I. Mező, Á. Pintér, and Sz. Tengely (*Int. J. Number Theory* 21 (2025), 257–269; arXiv:2311.06080).
 
-## What Actually Passed (Zero Diff, Exit 0)
+## Clean-Room Verification Summary
 
-Everything inside this repo ran with **Python and C++ assertions turned ON** (no `python -O`, no `-DNDEBUG`) inside an isolated Ubuntu WSL2 `.venv` (`Python 3.12.3`, `cypari2==2.2.4`, `python-flint==0.9.0`, `numpy==2.3.5`, `sympy==1.14.0`, `g++ -std=c++17 -O3`)[cite: 18, 19]:
+* **Environment:** Ubuntu 24.04.3 LTS (WSL2), Python `3.12.3`, `cypari2==2.2.4`, `python-flint==0.9.0`, `numpy==2.3.5`, `sympy==1.14.0`, `g++ -std=c++17 -O3` (assertions enabled; no `-O` or `-DNDEBUG`).
+* **Integrity Check:** `sha256sum -c SHA256SUMS` returned `6/6 OK`.
+* **Main Audit (`audit/run/run_audit.sh`):** Exited `0`, byte-for-byte match (zero diff) against `audit/pkg/reproduction_run.log` (`logs/reproduction_local.log`).
+* **Supplementary Verifiers:** `verify_global_descent.py`, `verify_pair_inputs.py`, and `local_bad.py` exited `0`, byte-for-byte match against `audit/pkg/supplementary_run.log` (`logs/supplementary_local.log`).
+* **Open External Seam:** Magma V2.30-1 `magma_basis_recheck.m` (Lemma 8 Mordell–Weil full rank and saturation certification) remains outside the open-source clean-room wrapper and has not yet been independently reimplemented.
 
-* **Package Integrity (`SHA256SUMS`):** 6/6 OK before a single line of code touched the CPU[cite: 20].
-* **Main Audit Wrapper (`bash run_audit.sh`):** Exited `0`. `diff -u` against the package's recorded `reproduction_run.log` came back **empty** (byte-for-byte match)[cite: 19].
-  * Sextic class group order `2`, 3-adic characters, and mod-8 square-residue count (`784` from `262,144` inputs) giving all 12 square classes[cite: 19].
-  * All 80 norm ideal orbits verified across the 12 pair fields without leaning on full class groups or unit saturation in the degree-30 fields[cite: 19].
-  * All 320 independent FLINT lattice reductions certifying $x < 10^{1564}$[cite: 19].
-  * All 13 good-prime Jacobian group orders (`503` down to `13`) and full affine residue sets, confirming trivial rational torsion[cite: 19].
-  * Exact Kummer bit lengths at `64x`, two-sided canonical height gap `< 23`, height form lower bound $\ge \frac{9}{50}\sum v_i^2$, and finite-box radius $|v_i| \le 280$[cite: 19].
-  * Meet-in-the-middle C++17 box sieve over $[-300, 300]^4$ (`130,466,162,401` vectors; `258,307,830` first-prime hits) returning the exact **22 surviving vectors**, all verified by independent rational arithmetic[cite: 19].
-* **Supplementary Verifiers (`verify_global_descent.py`, `verify_pair_inputs.py`, `local_bad.py`):** Exited `0`. `diff -u` against `supplementary_run.log` came back **empty** (byte-for-byte match)[cite: 21].
-* **Committed Local Receipts:** See `logs/reproduction_local.log` and `logs/supplementary_local.log` (SSH-signed commit `d9a8a7a`).
+## Repository Layout
 
-## What Is Still Open (The Seam — Not Laundered)
+* `docs/Eisold_Stirling_Triangular_Uniqueness_Review_Draft.pdf` — Author's review manuscript (19 December 2026)
+* `audit/pkg/` — Unmodified review package and recorded baseline logs
+* `audit/run/` — Extracted audit harness and prior certificate archives
+* `logs/reproduction_local.log` & `logs/supplementary_local.log` — Signed clean-room verification logs
+* `.zenodo.json` & `CITATION.cff` — Machine-readable Zenodo and GitHub citation metadata
 
-We keep the Imaginary Axis visible. Passing `run_audit.sh` is **not** a claim of independent peer review or full formalization:
+## License & Citation
 
-* **Magma `V2.30-1` Dependency (Lemma 8):** `MordellWeilGroupGenus2` (via `magma_basis_recheck.m`) remains the principal un-reimplemented software dependency for full Mordell–Weil rank and saturation certification[cite: 11, 18]. It was **not** rerun inside this WSL2 clean-room pass.
-* **Specialist Mathematical Review:** The six external review priorities in Appendix A of Brian's draft still need eyes from a genus-2 / computational number theory specialist[cite: 15].
-
-## Reproduce It Yourself
-
-1. Clone this repo into a clean Linux/WSL2 ext4 directory.
-2. Drop Brian Eisold's `Eisold_Stirling_Triangular_Review_Package.zip` into `audit/`.
-3. Verify the environment with `uv` (`cypari2==2.2.4`, `python-flint==0.9.0`, `numpy==2.3.5`, `sympy==1.14.0`) and `g++` (C++17)[cite: 18].
-4. Extract inside Linux (avoid Windows pre-extraction and `Zone.Identifier` sidecars), check `sha256sum -c SHA256SUMS`, and run `bash run_audit.sh` with assertions enabled[cite: 18].
-5. Run `bash scripts/precheck.sh` to verify XML context integrity and zero sidecar contamination.
-
-## Attribution & Custody
-
-* **Conjecture:** A. Bazsó, I. Mező, Á. Pintér, and Sz. Tengely (`arXiv:2311.06080`, `doi:10.1142/S1793042125500137`)[cite: 16].
-* **Review Package & Draft:** Brian Eisold (AI-assisted draft with ChatGPT/Atlas, 19 December 2026 — provisional authorship, no priority or peer-review claim)[cite: 16].
-* **Clean-Room Verification Harness:** James Jerrell Hood / Saiph House LLC (`#InOmniaParatus` `#HumanOS` `#VerifiedGeneralist`).
+This repository and verification archive are licensed under **Creative Commons Attribution 4.0 International (CC-BY-4.0)**. See `LICENSE` and `CITATION.cff` for attribution details.
