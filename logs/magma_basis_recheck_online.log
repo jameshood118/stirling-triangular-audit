@@ -1,0 +1,34 @@
+# Live Magma V2.30-1 Online Calculator Receipt (Lemma 8 - magma_basis_recheck.m)
+# Source URL: https://magma-maths.org/calc/
+# Provenance: Gmail Sent ("Your Math papers", 2027-01-01T00:30:38Z, to b.g.eisold@gmail.com)
+# Runtime: # 2.6s · Magma V2.30-1 | 2.33s | 129.59MB | seed 1782051235
+
+map1 := map< PowerStructure(RngOrd) -> Integers() | order :-> BachBound(order) div 10 >;
+map2 := map< PowerStructure(RngOrd) -> Integers() | order :-> MinkowskiBound(order) >;
+SetClassGroupBoundMaps(map1, map2);
+Q<x> := PolynomialRing(Rationals());
+f := x^6 + x^5 - 3*x^4 - x^3 + 2*x^2 + 6;
+C := HyperellipticCurve(6*f);
+J := Jacobian(C);
+G, m, finite, proved, r := MordellWeilGroupGenus2(J);
+G; finite; proved; r;
+z0 := 0;
+p1 := 1;
+P_neg2_pos := C![-2, 6, 1];
+P_neg2_neg := C![-2, -6, 1];
+P_neg1 := C![-1, 6, 1];
+P_neg3 := C![-3, 42, 1];
+P_zero := C![z0, 6, 1];
+P_pos1 := C![p1, -6, 1];
+B := [J![P_neg2_pos, P_pos1], J![P_zero, P_pos1], J![P_neg1, P_pos1], J![P_neg2_neg, P_neg3]];
+assert finite and proved and r eq 4;
+assert [m(G.i) : i in [p1..Ngens(G)]] eq B;
+print "Full basis identity and proof flags verified";
+
+--- STDOUT ---
+Abelian Group isomorphic to Z + Z + Z + Z
+Defined on 4 generators (free)
+true
+true
+4
+Full basis identity and proof flags verified
