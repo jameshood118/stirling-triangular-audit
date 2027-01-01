@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<project_context_override id="STIRLING_TRIANGULAR_AUDIT" parent_master="SaiphHouse_Context.xml" version="1.0.0">
+<project_context_override id="STIRLING_TRIANGULAR_AUDIT" parent_master="brian_eisold_master_context.xml" version="1.0.3">
   <metadata>
     <owner>James Jerrell Hood (jameshood118)</owner>
     <purpose>Isolated clean-room verification harness for Brian Eisold's Stirling-triangular uniqueness proof candidate (19 Dec 2026).</purpose>
@@ -17,5 +17,6 @@
     <entry version="1.0.0" timestamp="2026-12-24T08:10:00-05:00">Initial clean-room verification harness scaffolded.</entry>
     <entry version="1.0.1" timestamp="2026-12-24T12:01:00-05:00">Zenodo v1.0.0 DOI minted: https://doi.org/10.5281/zenodo.25608268</entry>
     <entry version="1.0.2" timestamp="2027-01-01T03:07:00-05:00">Live Magma V2.30-1 Lemma 8 receipt archived in logs/magma_basis_recheck_online.log (2.33s, 129.59MB, seed 1782051235, Z^4, finite=true, proved=true, r=4; Gmail provenance "Your Math papers" 2027-01-01T00:30:38Z).</entry>
+    <entry version="1.0.3" timestamp="2027-01-01T04:53:00-05:00">Re-pointed parent_master to brian_eisold_master_context.xml and synced root version to match delta_log for load-context --client brian-eisold auto-discovery.</entry>
   </delta_log>
 </project_context_override>
